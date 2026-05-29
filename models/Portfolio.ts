@@ -15,11 +15,12 @@ export interface IPortfolio extends Document {
     project_url: string;
     is_deleted: boolean;
   }[];
-  selected_theme: '8bit-retro' | 'cyberpunk-city';
+  selected_theme: '8bit-retro' | 'cyberpunk-city' | 'professional-clean';
   created_at: Date;
   contact_email?: string;
   contact_phone?: string;
   socials?: { platform: string; url: string; label?: string }[];
+  experiences?: { role: string; company: string; period: string; description?: string }[];
 }
 
 const PortfolioSchema = new Schema({
@@ -37,7 +38,8 @@ const PortfolioSchema = new Schema({
     project_url: String,
     is_deleted: { type: Boolean, default: false }
   }],
-  selected_theme: { type: String, enum: ['8bit-retro', 'cyberpunk-city'], default: '8bit-retro' },
+  experiences: [{ role: String, company: String, period: String, description: String }],
+  selected_theme: { type: String, enum: ['8bit-retro', 'cyberpunk-city', 'professional-clean'], default: '8bit-retro' },
   created_at: { type: Date, default: Date.now },
   contact_email: String,
   contact_phone: String,

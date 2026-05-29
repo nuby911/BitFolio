@@ -241,25 +241,7 @@ function LoginFormContent() {
             </button>
           </div>
 
-          {!isRegister && (
-            <div className="text-center pt-2">
-              <span className="text-[11px] text-[#849495] font-bold">
-                ATAU LOGIN DENGAN DEMO AKUN: <br/>
-                <button 
-                  type="button"
-                  onClick={() => {
-                    setEmail('rubby@example.com');
-                    setPassword('password123');
-                    setErrorMsg('');
-                    setSuccessMsg('Kredensial demo dimuat. Klik tombol hubungkan di atas!');
-                  }}
-                  className="text-[#33fb0a] hover:underline underline-offset-2 hover:text-[#79ff5b] font-mono text-[11px] mt-1 font-extrabold uppercase"
-                >
-                  rubby@example.com / password123
-                </button>
-              </span>
-            </div>
-          )}
+
 
         </form>
 

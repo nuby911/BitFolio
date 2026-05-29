@@ -448,33 +448,86 @@ export default function Page() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="w-full border-t-[4px] border-[#ff24e4] bg-[#0e0e14] px-8 py-10 flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h4 className="text-2xl font-[family-name:var(--font-vt323)] italic text-[#e4e1ea] drop-shadow-[2px_2px_0_#000]">
-            BITFOLIO
-          </h4>
-          <p className="text-[10px] uppercase text-[#F5A623] mt-2 font-bold tracking-widest">
-            © 2026 BITFOLIO_SYS. ALL PIXELS RESERVED.
+      {/* BOTTOM CTA SECTION */}
+      <section className="w-full bg-[#05050A] py-24 px-6 relative overflow-hidden flex justify-center">
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00dbe9]/10 via-[#05050A] to-[#05050A] pointer-events-none" />
+        
+        <div className="relative z-10 max-w-4xl text-center flex flex-col items-center border-[4px] border-[#3b494b] bg-[#10101A] p-10 md:p-14 shadow-[0_0_30px_rgba(0,219,233,0.1)] transition-all hover:shadow-[0_0_40px_rgba(0,219,233,0.2)]">
+          <Cpu className="w-12 h-12 text-[#00dbe9] mb-6 drop-shadow-[0_0_10px_rgba(0,219,233,0.5)]" />
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold uppercase drop-shadow-[2px_2px_0_#000] tracking-tight text-[#e4e1ea] mb-6 leading-tight">
+            SISTEM <span className="text-[#00dbe9]">MENUNGGU</span> INPUT ANDA
+          </h2>
+          <p className="text-sm md:text-base text-[#b9cacb] font-mono mb-10 max-w-2xl leading-relaxed">
+            Jangan biarkan karya Anda tenggelam. Gunakan BitFolio untuk merakit identitas digital yang sulit dilupakan. Proses instan dengan performa teruji.
           </p>
+          <Link href="/login?register=true" className="group relative inline-flex items-center justify-center px-12 py-4 font-bold text-[#002022] bg-[#00dbe9] border-[4px] border-black transition-all hover:bg-[#7df4ff] shadow-[0_6px_0_0_#000] hover:shadow-[0_0_0_0_#000] hover:translate-y-[6px] uppercase tracking-widest active:bg-white text-sm md:text-base focus:outline-none">
+            <span className="relative">INISIALISASI BUILD TERAKHIR</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="w-full bg-[#05050A] border-t border-[#3b494b] pt-16 pb-8 px-6 lg:px-12 mt-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 mb-12">
+          <div className="col-span-1 flex flex-col items-center md:items-start">
+            <h4 className="text-3xl font-[family-name:var(--font-vt323)] italic text-[#e4e1ea] drop-shadow-[2px_2px_0_#000] mb-4">
+              BITFOLIO
+            </h4>
+            <p className="text-xs text-[#849495] font-mono text-center md:text-left leading-relaxed mb-6">
+              Platform Pembuatan Portofolio No-Code dengan estetika retro dan cyberpunk. Tingkatkan profesionalitas Anda dengan gaya.
+            </p>
+            <div className="flex space-x-3">
+              <a href="#" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all">
+                <Terminal className="w-4 h-4" />
+              </a>
+              <a href="#" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all">
+                <Network className="w-4 h-4" />
+              </a>
+              <a href="#" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all">
+                <Globe className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+          
+          <div className="col-span-1 flex flex-col items-center md:items-start pl-0 md:pl-8">
+             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">PRODUK</h5>
+             <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Fitur Utama</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Tema Portofolio</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Harga & Paket</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Pembaruan Versi</a>
+             </div>
+          </div>
+
+          <div className="col-span-1 flex flex-col items-center md:items-start pl-0 md:pl-4">
+             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">SUMBER DAYA</h5>
+             <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Dokumentasi</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Panduan Desain</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Blog</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Pusat Bantuan</a>
+             </div>
+          </div>
+
+          <div className="col-span-1 flex flex-col items-center md:items-start">
+             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">PERUSAHAAN</h5>
+             <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Tentang Kami</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Kontak Info</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Kebijakan Privasi</a>
+               <a href="#" className="hover:text-[#00dbe9] transition-colors">Syarat & Ketentuan</a>
+             </div>
+          </div>
         </div>
 
-        <div className="flex flex-wrap justify-center space-x-6 text-[10px] md:text-xs uppercase font-bold text-[#849495] tracking-widest">
-          <a href="#" className="hover:text-[#dbfcff] transition-colors hover:underline underline-offset-4 decoration-[2px]">PRIVACY.EXE</a>
-          <a href="#" className="hover:text-[#dbfcff] transition-colors hover:underline underline-offset-4 decoration-[2px]">TERMS.SYS</a>
-          <a href="#" className="hover:text-[#dbfcff] transition-colors hover:underline underline-offset-4 decoration-[2px]">SUPPORT.LOG</a>
-        </div>
-
-        <div className="flex space-x-4">
-          <button className="p-3 border-[2px] border-[#00dbe9] bg-transparent hover:bg-[#00dbe9] hover:text-[#002022] transition-colors text-[#00dbe9] focus:outline-none">
-            <Terminal className="w-5 h-5" />
-          </button>
-          <button className="p-3 border-[2px] border-[#00dbe9] bg-transparent hover:bg-[#00dbe9] hover:text-[#002022] transition-colors text-[#00dbe9] focus:outline-none">
-            <Network className="w-5 h-5" />
-          </button>
-          <button className="p-3 border-[2px] border-[#00dbe9] bg-transparent hover:bg-[#00dbe9] hover:text-[#002022] transition-colors text-[#00dbe9] focus:outline-none">
-            <Globe className="w-5 h-5" />
-          </button>
+        <div className="max-w-7xl mx-auto border-t border-[#3b494b] pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+           <p className="text-[10px] uppercase text-[#849495] font-bold tracking-widest">
+            © {new Date().getFullYear()} BITFOLIO. HAK CIPTA DILINDUNGI.
+          </p>
+          <div className="flex items-center space-x-2 text-[10px] text-[#849495] font-mono">
+             <span className="w-2 h-2 rounded-full bg-[#33fb0a] animate-pulse"></span>
+             <span>SISTEM OPERASIONAL NORMAL</span>
+          </div>
         </div>
       </footer>
 
