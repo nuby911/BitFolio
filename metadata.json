@@ -1,0 +1,8 @@
+{
+  "name": "BitFolio Landing Page",
+  "description": "A Cyber-Arcade Retro landing page for BitFolio, a SaaS Portfolio Generator",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

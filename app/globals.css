@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+body {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="white" stroke="black" stroke-width="2" d="M3,3 l8,20 l2,-8 l8,-2 Z" /></svg>'), auto;
+}
+
+@layer utilities {
+  .pixel-border-sm {
+    box-shadow: 
+      0 -2px 0 0 black,
+      0 2px 0 0 black,
+      -2px 0 0 0 black,
+      2px 0 0 0 black;
+  }
+}
+
+.paper {
+  position: absolute;
+  width: 8px;
+  height: 10px;
+  background-color: #fff;
+  border: 2px solid black;
+  opacity: 0.8;
+  animation: fly linear infinite;
+  box-shadow: 2px 2px 0 0 black;
+}
+
+/* Add randomized positioning and delay for each paper */
+.paper-0 { left: -5%; top: 20%; animation-duration: 8s; animation-delay: 0s; }
+.paper-1 { left: -5%; top: 40%; animation-duration: 12s; animation-delay: 2s; background-color: #ff24e4; }
+.paper-2 { left: -5%; top: 60%; animation-duration: 10s; animation-delay: 4s; }
+.paper-3 { left: -5%; top: 80%; animation-duration: 15s; animation-delay: 1s; }
+.paper-4 { left: -5%; top: 30%; animation-duration: 11s; animation-delay: 5s; background-color: #00dbe9; }
+.paper-5 { left: -5%; top: 50%; animation-duration: 9s; animation-delay: 3s; }
+.paper-6 { left: -5%; top: 70%; animation-duration: 13s; animation-delay: 6s; }
+.paper-7 { left: -5%; top: 90%; animation-duration: 14s; animation-delay: 2.5s; background-color: #f5a623; }
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(30vw, -10vh) rotate(180deg);
+  }
+  50% {
+    transform: translate(60vw, 15vh) rotate(360deg);
+  }
+  75% {
+    transform: translate(90vw, -5vh) rotate(540deg);
+  }
+  100% {
+    transform: translate(110vw, 10vh) rotate(720deg);
+  }
+}
+
+.city-marquee {
+  width: 400%;
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.pixel-person {
+  box-shadow: -2px 0 0 0 black, 2px 0 0 0 black, 0 -2px 0 0 black;
+  position: relative;
+  animation: walking 0.5s steps(2) infinite;
+}
+
+@keyframes walking {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+.arcade-panel {
+  box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 30px rgba(0,219,233,0.15);
+}
+
+/* ==========================================================================
+   METEOR STRIKE & DISASTER APOCALYPSE ANIMATIONS (RETRO CYBERPUNK)
+   ========================================================================== */
+
+/* Meteor Animation with blazing pixel trail */
+.meteor {
+  position: absolute;
+  top: -100px;
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle, #ffffff 0%, #ffff00 30%, #ff24e4 60%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 20px #ff24e4, 
+    0 0 40px #ff24e4,
+    inset -4px -4px 0px 0px rgba(0,0,0,0.4);
+  animation: meteor-fall-action 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  z-index: 20;
+}
+
+.meteor::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -60px;
+  width: 140px;
+  height: 12px;
+  background: linear-gradient(to right, transparent, #ff24e4 70%, #ffffff 100%);
+  transform: rotate(-35deg);
+  transform-origin: left center;
+  box-shadow: 0 4px 10px rgba(255, 36, 228, 0.3);
+}
+
+@keyframes meteor-fall-action {
+  0% {
+    transform: translate(100px, -100px) scale(0.4);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50px, 75vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* UFO Animation - wobbling disc that falls and spins */
+.ufo {
+  position: absolute;
+  top: -60px;
+  width: 48px;
+  height: 20px;
+  background: #00dbe9;
+  border: 3px solid black;
+  border-radius: 50% 50% 40% 40%;
+  box-shadow: 
+    0 0 15px #00dbe9,
+    inset 0 4px 0 rgba(255,255,255,0.4);
+  animation: ufo-fall-action 1.5s ease-in-out forwards, ufo-wobble 0.2s infinite;
+  z-index: 20;
+}
+
+.ufo::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  width: 18px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid black;
+  border-radius: 50% 50% 0 0;
+}
+
+.ufo::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  right: 4px;
+  height: 4px;
+  background: repeating-linear-gradient(to right, #ff24e4 0, #ff24e4 20%, transparent 20%, transparent 40%);
+  background-size: 20px 4px;
+  animation: lights-spin 0.5s linear infinite;
+}
+
+@keyframes ufo-fall-action {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(85vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes ufo-wobble {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: 3px; }
+}
+
+@keyframes lights-spin {
+  0% { background-position: 0; }
+  100% { background-position: 20px; }
+}
+
+@keyframes explosion-flash-action {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.explosion-flash {
+  animation: explosion-flash-action 0.4s ease-out forwards;
+}
+
+/* Abduction Sequence Animations */
+.tractor-beam {
+  position: absolute;
+  top: -400px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 600px;
+  background: linear-gradient(to bottom, rgba(0, 219, 233, 0.4), transparent);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  filter: blur(8px);
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.beam-active {
+  animation: beam-flicker 0.2s infinite, beam-appear 0.5s forwards;
+}
+
+@keyframes beam-flicker {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: 0.6; transform: translateX(-50%) scaleX(1.05); }
+}
+
+@keyframes beam-appear {
+  from { opacity: 0; height: 0; }
+  to { opacity: 1; height: 600px; }
+}
+
+.ufo-abductor {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  animation: ufo-arrival 2s ease-out forwards;
+}
+
+@keyframes ufo-arrival {
+  0% { transform: translate(-50%, -200px) scale(0); }
+  70% { transform: translate(-50%, 20px) scale(1.2); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+
+.card-abducted {
+  animation: card-lift-off 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  pointer-events: none;
+}
+
+@keyframes card-lift-off {
+  0% { transform: translateY(0) rotate(0); filter: brightness(1); }
+  20% { transform: translateY(-10px) rotate(1deg); filter: brightness(1.2); }
+  40% { transform: translateY(-30px) rotate(-2deg); }
+  100% { transform: translateY(-800px) rotate(15deg) scale(0); opacity: 0; }
+}
+
+.ufo-exit {
+  animation: ufo-depart 1.5s ease-in forwards !important;
+}
+
+@keyframes ufo-depart {
+  0% { transform: translate(-50%, 0) scale(1); }
+  100% { transform: translate(-50%, -1000px) scale(0.5); opacity: 0; }
+}
+
+/* Superhero Restoration Animations */
+.hero-sprite {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 60px;
+  background: #ff0000; /* Red Cape */
+  z-index: 40;
+  border: 3px solid black;
+  box-shadow: -4px 0 0 #0000ff; /* Blue suit */
+  animation: hero-arrival 1.5s ease-out forwards;
+}
+
+.hero-sprite::after {
+  content: "⚡";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+
+@keyframes hero-arrival {
+  0% { bottom: -100px; left: -100px; transform: rotate(45deg); }
+  100% { bottom: 50%; left: 50%; transform: translate(-50%, 50%) rotate(0); }
+}
+
+.hero-building {
+  animation: hero-work 0.2s infinite alternate;
+}
+
+@keyframes hero-work {
+  from { transform: translate(-50%, 50%) scale(1); }
+  to { transform: translate(-50%, 48%) scale(1.1); }
+}
+
+.repair-laser {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 200px;
+  background: #33fb0a;
+  box-shadow: 0 0 15px #33fb0a;
+  transform-origin: top center;
+  animation: laser-sweep 0.5s infinite alternate;
+  z-index: 35;
+}
+
+@keyframes laser-sweep {
+  from { transform: translateX(-50%) rotate(-45deg); }
+  to { transform: translateX(-50%) rotate(45deg); }
+}
+
+.hero-exit {
+  animation: hero-depart 1s ease-in forwards !important;
+}
+
+@keyframes hero-depart {
+  0% { bottom: 50%; left: 50%; transform: translate(-50%, 50%); }
+  100% { bottom: 120vh; left: 120vw; transform: translate(0,0) rotate(-45deg) scale(2); }
+}
+
+.card-rebuilding {
+  animation: card-appear 2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes card-appear {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; filter: blur(10px); }
+  100% { transform: scale(1) rotate(0); opacity: 1; filter: blur(0); }
+}
+
+/* Screen Shake Effect for Impact and Collapse */
+.shake-screen {
+  animation: shake-action 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake-action {
+  10%, 90% { transform: translate3d(-3px, -2px, 0) rotate(-0.5deg); }
+  20%, 80% { transform: translate3d(5px, 3px, 0) rotate(1deg); }
+  30%, 50%, 70% { transform: translate3d(-8px, -5px, 0) rotate(-1.5deg); }
+  40%, 60% { transform: translate3d(8px, 5px, 0) rotate(1.5deg); }
+}
+
+/* Glitched/Disrupted City State after Impact */
+.glitched-city {
+  filter: hue-rotate(240deg) saturate(2.5) contrast(1.7) brightness(0.65) invert(0.05);
+  animation: glitch-color-jitter 0.15s steps(2) infinite;
+}
+
+@keyframes glitch-color-jitter {
+  0% { transform: translate(2px, -1px) skewX(2deg); opacity: 0.95; }
+  50% { transform: translate(-2px, 2px) skewX(-2deg); opacity: 0.9; }
+  100% { transform: translate(1px, -2px) skewX(1deg); opacity: 0.95; }
+}
+
+/* Rising fire pixels from the rubble */
+.fire-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid black;
+  box-shadow: 2px 2px 0 0 black;
+  animation: fire-pixel-rise 2s steps(8) infinite;
+  z-index: 10;
+}
+
+@keyframes fire-pixel-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    background-color: #ffff00;
+  }
+  30% {
+    background-color: #ff24e4;
+  }
+  60% {
+    background-color: #e94560;
+  }
+  100% {
+    transform: translateY(-80px) scale(0.2);
+    opacity: 0;
+    background-color: #0d0d0d;
+  }
+}
+
+/* Laser Scan Repair Sweeper */
+.scanline-rebuild {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(to bottom, transparent, #33fb0a, transparent);
+  box-shadow: 0 0 20px #33fb0a, 0 0 10px #33fb0a;
+  animation: scan-updown-action 3s ease-in-out infinite;
+  z-index: 25;
+}
+
+@keyframes scan-updown-action {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
