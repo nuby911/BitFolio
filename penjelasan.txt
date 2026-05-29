@@ -1,0 +1,23 @@
+PENJELASAN BITFOLIO
+
+1. Pendahuluan
+BitFolio adalah platform SaaS Portfolio Generator yang memudahkan pengguna untuk membuat portofolio profesional dengan tema estetik retro 8-bit dan cyberpunk tanpa perlu menulis kode (No-Code).
+
+2. Fitur Utama
+- Autentikasi Pengguna: Sistem registrasi dan login yang aman menggunakan JWT (JSON Web Token) dan enkripsi bcrypt.
+- Portfolio Generator: Antarmuka berbasis form yang memungkinkan pengguna memasukkan data diri (nama, bio, edukasi, skills) dan mengelola proyek secara mudah.
+- Sistem Tema: Pilihan tema yang dapat disesuaikan (8-bit retro atau cyberpunk city) yang mengubah tampilan visual dan tipografi portofolio secara dinamis.
+- Pengelolaan Proyek: Pengguna dapat menambah, mengedit, dan menghapus proyek (soft-delete). Setiap proyek mendukung unggahan gambar.
+- Integrasi Media (Cloudinary): Upload gambar proyek dan avatar dilakukan melalui Cloudinary, memastikan performa optimal dengan konversi otomatis ke format WebP.
+- Public Portfolio Viewer: Portofolio yang dibuat oleh pengguna dapat diakses secara publik melalui URL dinamis berdasarkan username mereka.
+- Navigasi & UI:
+  - Mobile Menu: Menu burger untuk akses fitur lengkap di perangkat mobile.
+  - Animasi Transisi: Transisi antar halaman yang halus untuk pengalaman pengguna yang menarik.
+  - Aksesibilitas: Desain responsif yang menyesuaikan di berbagai ukuran layar (mobile hingga desktop).
+
+3. Teknologi yang Digunakan
+- Frontend: Next.js (React Framework) & Tailwind CSS untuk styling modern.
+- Backend: Node.js & Express.js sebagai API engine.
+- Database: MongoDB Atlas (NoSQL) untuk penyimpanan data.
+- Storage: Cloudinary SDK untuk manajemen aset gambar.
+- Deployment: Google Cloud Run, kontainerisasi dengan Docker.

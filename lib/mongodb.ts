@@ -1,9 +1,5 @@
 import mongoose from 'mongoose';
 
-if (!process.env.MONGO_URI) {
-  throw new Error('Please define the MONGO_URI environment variable inside .env.local');
-}
-
 /**
  * Global is used here to maintain a cached connection across hot reloads
  * in development. This prevents creating connections every time
@@ -16,6 +12,10 @@ if (!cached) {
 }
 
 async function dbConnect() {
+  if (!process.env.MONGO_URI) {
+    throw new Error('Please define the MONGO_URI environment variable');
+  }
+
   if (cached.conn) {
     return cached.conn;
   }

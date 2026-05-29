@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Terminal, Globe, User } from 'lucide-react';
+import { Terminal, Globe, User, ArrowLeft } from 'lucide-react';
 import dbConnect from '@/lib/mongodb';
 import UserSchema from '@/models/User';
 import PortfolioSchema from '@/models/Portfolio';
@@ -23,7 +23,11 @@ export default async function ShowcasePage() {
       
       {/* HEADER */}
       <header className="sticky top-0 z-50 bg-[#05050A]/90 backdrop-blur-sm border-b-[4px] border-[#3b494b] py-4 px-6 flex justify-between items-center shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-        <div className="flex items-center">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="flex items-center text-[#ff24e4] hover:text-white transition-colors group">
+            <ArrowLeft className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
+            <span className="font-bold tracking-widest uppercase text-xs">KEMBALI KE SISTEM</span>
+          </Link>
           <Link href="/">
             <h1 className="text-2xl md:text-3xl font-[family-name:var(--font-vt323)] italic text-[#dbfcff] drop-shadow-[2px_2px_0_#000] cursor-pointer">
               BITFOLIO

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Lock, Cpu, Zap, Terminal, Network, Globe, AlertTriangle, ShieldCheck } from 'lucide-react';
+import MobileMenu from '@/components/MobileMenu';
 import cyberpunkCityImage from '@/src/assets/images/cyberpunk_city_1779965184766.png';
 import jobRejectedErrorImage from '@/src/assets/images/job_rejected_error_1779964352251.png';
 
@@ -126,13 +127,15 @@ export default function Page() {
             </h1>
           </Link>
         </div>
+
+        <MobileMenu />
         
         {/* Nav links - Center */}
         <nav className="hidden md:flex items-center space-x-2">
           {[
             { name: 'HOME', href: '#home' },
-            { name: 'FITUR CANGGIH', href: '#features' },
-            { name: 'TENTANG SISTEM', href: '#about' },
+            { name: 'ABOUT', href: '/about' },
+            { name: 'BLOG', href: '/blog' },
             { name: 'BERGABUNG', href: '/login?register=true' }
           ].map((item) => (
             <Link key={item.name} href={item.href} className="border-[2px] border-[#3b494b] bg-[#1a1a22] text-[#849495] hover:bg-[#dbfcff] hover:text-[#05050A] transition-colors text-[10px] md:text-xs px-4 py-1 font-bold uppercase tracking-widest shadow-[0_2px_0_0_rgba(0,0,0,1)]">
@@ -142,7 +145,7 @@ export default function Page() {
         </nav>
         
         {/* Right Buttons */}
-        <div className="flex space-x-3">
+        <div className="hidden md:flex space-x-3">
           <Link href="/login" className="border-[2px] border-black bg-[#00dbe9] text-[#002022] hover:bg-[#7df4ff] text-[10px] md:text-xs px-4 py-1.5 font-bold uppercase shadow-[0_2px_0_0_#000] active:translate-y-[2px] active:shadow-[0_0_0_0_#000] focus:outline-none transition-all block">
             LOGIN
           </Link>
@@ -467,55 +470,52 @@ export default function Page() {
       </section>
 
       {/* FOOTER */}
-      <footer className="w-full bg-[#05050A] border-t border-[#3b494b] pt-16 pb-8 px-6 lg:px-12 mt-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 mb-12">
-          <div className="col-span-1 flex flex-col items-center md:items-start">
+      <footer id="footer" className="w-full bg-[#05050A] border-t border-[#3b494b] pt-16 pb-8 px-6 lg:px-12 mt-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 md:gap-8 mb-12">
+          <div className="col-span-2 lg:col-span-2 flex flex-col items-start">
             <h4 className="text-3xl font-[family-name:var(--font-vt323)] italic text-[#e4e1ea] drop-shadow-[2px_2px_0_#000] mb-4">
               BITFOLIO
             </h4>
-            <p className="text-xs text-[#849495] font-mono text-center md:text-left leading-relaxed mb-6">
+            <p className="text-xs text-[#849495] font-mono text-left leading-relaxed mb-6 max-w-sm">
               Platform Pembuatan Portofolio No-Code dengan estetika retro dan cyberpunk. Tingkatkan profesionalitas Anda dengan gaya.
             </p>
             <div className="flex space-x-3">
-              <a href="#" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all">
+              <a href="https://github.com/nuby911" target="_blank" rel="noopener noreferrer" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title="GitHub Kami">
                 <Terminal className="w-4 h-4" />
               </a>
-              <a href="#" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all">
+              <Link href="/changelog" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title="Versi Sistem (Changelog)">
                 <Network className="w-4 h-4" />
-              </a>
-              <a href="#" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all">
+              </Link>
+              <a href="https://www.instagram.com/rbyiat_?igsh=MXJ1N3R4Zm55Y3Vtbg==" target="_blank" rel="noopener noreferrer" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title="Instagram">
                 <Globe className="w-4 h-4" />
               </a>
             </div>
           </div>
           
-          <div className="col-span-1 flex flex-col items-center md:items-start pl-0 md:pl-8">
+          <div className="col-span-1 flex flex-col items-start lg:pl-8">
              <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">PRODUK</h5>
              <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Fitur Utama</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Tema Portofolio</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Harga & Paket</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Pembaruan Versi</a>
+               <Link href="/features" className="hover:text-[#00dbe9] transition-colors">Fitur Utama</Link>
+               <Link href="/themes" className="hover:text-[#00dbe9] transition-colors">Tema Portofolio</Link>
+               <Link href="/changelog" className="hover:text-[#00dbe9] transition-colors">Pembaruan Versi</Link>
              </div>
           </div>
 
-          <div className="col-span-1 flex flex-col items-center md:items-start pl-0 md:pl-4">
+          <div className="col-span-1 flex flex-col items-start lg:pl-4">
              <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">SUMBER DAYA</h5>
              <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Dokumentasi</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Panduan Desain</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Blog</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Pusat Bantuan</a>
+               <Link href="/docs" className="hover:text-[#00dbe9] transition-colors">Dokumentasi</Link>
+               <Link href="/design-guide" className="hover:text-[#00dbe9] transition-colors">Panduan Desain</Link>
+               <Link href="/help" className="hover:text-[#00dbe9] transition-colors">Pusat Bantuan</Link>
              </div>
           </div>
 
-          <div className="col-span-1 flex flex-col items-center md:items-start">
+          <div className="col-span-2 sm:col-span-1 flex flex-col items-start">
              <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">PERUSAHAAN</h5>
              <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Tentang Kami</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Kontak Info</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Kebijakan Privasi</a>
-               <a href="#" className="hover:text-[#00dbe9] transition-colors">Syarat & Ketentuan</a>
+               <Link href="/contact" className="hover:text-[#00dbe9] transition-colors">Kontak Info</Link>
+               <Link href="/privacy" className="hover:text-[#00dbe9] transition-colors">Kebijakan Privasi</Link>
+               <Link href="/terms" className="hover:text-[#00dbe9] transition-colors">Syarat & Ketentuan</Link>
              </div>
           </div>
         </div>
