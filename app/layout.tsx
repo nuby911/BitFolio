@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import { VT323, Space_Mono, Press_Start_2P, Orbitron } from 'next/font/google';
 import './globals.css';
+import LanguageWrapper from '@/components/LanguageWrapper';
 
 const vt323 = VT323({
   weight: '400',
@@ -58,7 +59,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={`${vt323.variable} ${spaceMono.variable} ${pressStart2P.variable} ${orbitron.variable}`}>
       <body className="font-mono bg-[#05050A] text-[#e4e1ea] antialiased suppressHydrationWarning">
-        {children}
+        <LanguageWrapper>{children}</LanguageWrapper>
       </body>
     </html>
   );

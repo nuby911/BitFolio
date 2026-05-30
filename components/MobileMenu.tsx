@@ -3,17 +3,19 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { useTranslation } from '@/context/LanguageContext';
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useTranslation();
 
   const menuItems = [
-    { name: 'HOME', href: '#home' },
-    { name: 'ABOUT', href: '/about' },
-    { name: 'BLOG', href: '/blog' },
-    { name: 'BERGABUNG', href: '/login?register=true' },
-    { name: 'LOGIN', href: '/login' },
-    { name: 'SHOWCASE', href: '/showcase' },
+    { key: 'home', href: '#home' },
+    { key: 'about', href: '/about' },
+    { key: 'blog', href: '/blog' },
+    { key: 'join', href: '/login?register=true' },
+    { key: 'login', href: '/login' },
+    { key: 'showcase', href: '/showcase' },
   ];
 
   return (
@@ -30,12 +32,12 @@ export default function MobileMenu() {
         <div className="absolute top-[80px] left-0 w-full bg-[#05050A] border-b-[4px] border-[#3b494b] p-6 flex flex-col space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.5)] z-40">
           {menuItems.map((item) => (
             <Link
-              key={item.name}
+              key={item.key}
               href={item.href}
               onClick={() => setIsOpen(false)}
               className="text-lg font-bold uppercase tracking-widest text-[#e4e1ea] hover:text-[#00dbe9] transition-colors"
             >
-              {item.name}
+              {t(item.key, ["nav"])}
             </Link>
           ))}
         </div>

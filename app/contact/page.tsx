@@ -4,8 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Mail, Github, Linkedin, MapPin, Terminal, Phone } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useTranslation } from '@/context/LanguageContext';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function ContactPage() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[#05050A] text-[#b9cacb] font-mono selection:bg-[#00dbe9] selection:text-[#002022] flex flex-col relative overflow-hidden">
       {/* Background Matrix/Grid Effect */}
@@ -25,9 +28,12 @@ export default function ContactPage() {
           <ArrowLeft className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
           <span className="font-bold tracking-widest uppercase">KEMBALI KE SISTEM</span>
         </Link>
-        <div className="hidden md:flex items-center space-x-2 text-[10px] text-[#849495] uppercase font-bold tracking-widest">
-           <span className="w-2 h-2 rounded-full bg-[#33fb0a] animate-pulse"></span>
-           <span>SECURE CONNECTION</span>
+        <div className="flex items-center space-x-6">
+           <LanguageSwitcher />
+           <div className="hidden md:flex items-center space-x-2 text-[10px] text-[#849495] uppercase font-bold tracking-widest">
+             <span className="w-2 h-2 rounded-full bg-[#33fb0a] animate-pulse"></span>
+             <span>SECURE CONNECTION</span>
+           </div>
         </div>
       </header>
 
@@ -51,7 +57,7 @@ export default function ContactPage() {
             </div>
             
             <h1 className="text-3xl md:text-5xl font-[family-name:var(--font-vt323)] text-white uppercase drop-shadow-[2px_2px_0_#ff24e4] mb-3">
-              Informasi Kontak
+              {t("title", ["contact"])}
             </h1>
             <p className="text-sm md:text-base text-[#849495] font-bold uppercase tracking-widest max-w-lg">
               Hubungi developer di balik sistem BitFolio untuk pertanyaan, bug report, atau kolaborasi.
@@ -66,18 +72,18 @@ export default function ContactPage() {
               
               <div className="space-y-4">
                 <div>
-                  <label className="text-[10px] text-[#849495] uppercase font-bold tracking-widest block mb-1">Nama</label>
+                  <label className="text-[10px] text-[#849495] uppercase font-bold tracking-widest block mb-1">{t("name", ["contact"])}</label>
                   <p className="text-white text-lg font-bold">Rubby Ibnu Anantara</p>
                 </div>
                 
                 <div>
-                  <label className="text-[10px] text-[#849495] uppercase font-bold tracking-widest block mb-1">Instansi / Studi</label>
+                  <label className="text-[10px] text-[#849495] uppercase font-bold tracking-widest block mb-1">{t("inst", ["contact"])}</label>
                   <p className="text-[#e4e1ea]">Mahasiswa Manajemen Informatika</p>
                   <p className="text-[#e4e1ea] font-bold text-sm mt-1 bg-[#1a1a24] inline-block px-2 py-1 border border-[#3b494b]">POLINELA</p>
                 </div>
                 
                 <div>
-                  <label className="text-[10px] text-[#849495] uppercase font-bold tracking-widest block mb-1">Role</label>
+                  <label className="text-[10px] text-[#849495] uppercase font-bold tracking-widest block mb-1">{t("role", ["contact"])}</label>
                   <p className="text-[#ffe600] text-sm uppercase font-bold tracking-wider">Lead Developer & Maintainer</p>
                 </div>
               </div>
@@ -94,7 +100,7 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">Email Utama</span>
+                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">{t("email", ["contact"])}</span>
                     <span className="text-white group-hover:text-[#00dbe9] transition-colors text-sm break-all">rubbyibnu17@gmail.com</span>
                   </div>
                 </a>
@@ -104,7 +110,7 @@ export default function ContactPage() {
                     <Github className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">GitHub Protocol</span>
+                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">{t("github", ["contact"])}</span>
                     <span className="text-white text-sm break-all">github.com/nuby911</span>
                   </div>
                 </a>
@@ -114,7 +120,7 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">WhatsApp Link</span>
+                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">{t("wa", ["contact"])}</span>
                     <span className="text-white group-hover:text-[#33fb0a] transition-colors text-sm break-all">085609199965</span>
                   </div>
                 </a>
@@ -124,7 +130,7 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">Sektor Server / Lokasi</span>
+                    <span className="text-[10px] text-[#849495] uppercase font-bold tracking-widest">{t("loc", ["contact"])}</span>
                     <span className="text-[#e4e1ea] text-sm">Indonesia</span>
                   </div>
                 </div>

@@ -5,10 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Lock, Cpu, Zap, Terminal, Network, Globe, AlertTriangle, ShieldCheck } from 'lucide-react';
 import MobileMenu from '@/components/MobileMenu';
+import { useTranslation } from '@/context/LanguageContext';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import cyberpunkCityImage from '@/src/assets/images/cyberpunk_city_1779965184766.png';
 import jobRejectedErrorImage from '@/src/assets/images/job_rejected_error_1779964352251.png';
 
 export default function Page() {
+  const { t } = useTranslation();
   const [meteorState, setMeteorState] = useState<'idle' | 'falling' | 'impact' | 'destroyed' | 'rebuilding'>('idle');
   const [fallingType, setFallingType] = useState<'meteor' | 'ufo'>('meteor');
   const [fallingX, setFallingX] = useState<number>(80);
@@ -133,16 +136,20 @@ export default function Page() {
         {/* Nav links - Center */}
         <nav className="hidden md:flex items-center space-x-2">
           {[
-            { name: 'HOME', href: '#home' },
-            { name: 'ABOUT', href: '/about' },
-            { name: 'BLOG', href: '/blog' },
-            { name: 'BERGABUNG', href: '/login?register=true' }
+            { key: 'home', href: '#home' },
+            { key: 'about', href: '/about' },
+            { key: 'blog', href: '/blog' },
+            { key: 'join', href: '/login?register=true' }
           ].map((item) => (
-            <Link key={item.name} href={item.href} className="border-[2px] border-[#3b494b] bg-[#1a1a22] text-[#849495] hover:bg-[#dbfcff] hover:text-[#05050A] transition-colors text-[10px] md:text-xs px-4 py-1 font-bold uppercase tracking-widest shadow-[0_2px_0_0_rgba(0,0,0,1)]">
-              {item.name}
+            <Link key={item.key} href={item.href} className="border-[2px] border-[#3b494b] bg-[#1a1a22] text-[#849495] hover:bg-[#dbfcff] hover:text-[#05050A] transition-colors text-[10px] md:text-xs px-4 py-1 font-bold uppercase tracking-widest shadow-[0_2px_0_0_rgba(0,0,0,1)]">
+              {t(item.key, ["nav"])}
             </Link>
           ))}
         </nav>
+        
+        <div className="hidden md:flex">
+          <LanguageSwitcher />
+        </div>
         
         {/* Right Buttons */}
         <div className="hidden md:flex space-x-3">
@@ -315,20 +322,20 @@ export default function Page() {
           </div>
 
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.2] drop-shadow-[2px_2px_0_#000] tracking-tight text-[#e4e1ea]">
-            BITFOLIO: BUILD YOUR <br className="hidden md:block"/>
-            <span className="text-[#F5A623]">PIXEL PERFECT</span> PORTOFOLIO
+            {t("title1", ["hero"])} <br className="hidden md:block"/>
+            <span className="text-[#F5A623]">{t("title2", ["hero"])}</span> {t("title3", ["hero"])}
           </h2>
           
           <div className="mt-8">
             <Link href="/login?register=true" className="inline-block bg-[#ff24e4] border-[4px] border-black text-[#520049] font-bold px-8 py-3 shadow-[0_4px_0_0_#000] active:shadow-[0_0px_0_0_#000] active:translate-y-[4px] hover:bg-[#fface8] cursor-pointer transition-all uppercase text-xs md:text-sm tracking-wide">
-              SHINE IN THE BUSY DIGITAL CITY
+              {t("cta1", ["hero"])}
             </Link>
           </div>
         </div>
 
         <div className="relative z-10 mt-12 flex flex-col items-center">
           <Link href="/login?register=true" className="bg-[#33fb0a] border-[4px] border-black text-[#106e00] font-bold text-base md:text-lg px-12 py-3 shadow-[0_4px_0_0_#000] hover:bg-[#79ff5b] active:shadow-[0_0px_0_0_#000] active:translate-y-[4px] transition-all uppercase focus:outline-none block">
-            START FREE
+            {t("cta2", ["hero"])}
           </Link>
           
         </div>
@@ -342,17 +349,17 @@ export default function Page() {
           <div className="absolute inset-0 bg-[#ff24e4]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           
           <div className="flex justify-between items-start mb-6">
-            <h3 className="text-xl md:text-2xl font-bold text-[#fface8] drop-shadow-[2px_2px_0_#000] tracking-wide">NO CODE</h3>
+            <h3 className="text-xl md:text-2xl font-bold text-[#fface8] drop-shadow-[2px_2px_0_#000] tracking-wide">{t("nocode", ["features"])}</h3>
             <Lock className="text-[#e4e1ea] w-6 h-6" />
           </div>
           
           <p className="text-[13px] md:text-sm text-[#b9cacb] leading-relaxed flex-grow">
-            Tidak perlu pusing dengan barisan kode. Cukup isi form via dashboard, portofolio impian otomatis dikompilasi ke antarmuka menakjubkan.
+            {t("nocode_desc", ["features"])}
           </p>
           
           <div className="mt-8">
             <div className="flex justify-between text-[10px] uppercase font-bold text-[#b9cacb] mb-2 tracking-wider">
-              <span>Kecepatan Deploy</span>
+              <span>{t("deploy", ["features"])}</span>
               <span>100%</span>
             </div>
             <div className="w-full h-3 border-[2px] border-black flex">
@@ -369,17 +376,17 @@ export default function Page() {
           <div className="absolute inset-0 bg-[#00dbe9]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           
           <div className="flex justify-between items-start mb-6">
-            <h3 className="text-xl md:text-2xl font-bold text-[#00dbe9] drop-shadow-[2px_2px_0_#000] tracking-wide">OPTIMASI MEDIA</h3>
+            <h3 className="text-xl md:text-2xl font-bold text-[#00dbe9] drop-shadow-[2px_2px_0_#000] tracking-wide">{t("media", ["features"])}</h3>
             <Network className="text-[#00dbe9] w-6 h-6" />
           </div>
           
           <p className="text-[13px] md:text-sm text-[#b9cacb] leading-relaxed flex-grow">
-            Arsitektur terintegrasi dengan Cloudinary memperkecil ukuran gambar otomatis ke WebP membuat loading secepat kilat.
+            {t("media_desc", ["features"])}
           </p>
           
           <div className="mt-8 bg-[#05050A] border-[2px] border-[#1b1b22] px-4 py-3 flex items-center space-x-3">
             <div className="w-3 h-3 bg-white border-[2px] border-[#3b494b] animate-pulse shadow-[0_0_8px_#fff]"></div>
-            <span className="text-[10px] uppercase font-bold text-[#849495] tracking-widest whitespace-nowrap overflow-hidden text-ellipsis">STATUS NODE: CLOUDINARY_READY</span>
+            <span className="text-[10px] uppercase font-bold text-[#849495] tracking-widest whitespace-nowrap overflow-hidden text-ellipsis">{t("status", ["features"])}</span>
           </div>
         </div>
 
@@ -388,17 +395,17 @@ export default function Page() {
           <div className="absolute inset-0 bg-[#33fb0a]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           
           <div className="flex justify-between items-start mb-6">
-            <h3 className="text-xl md:text-2xl font-bold text-[#33fb0a] drop-shadow-[2px_2px_0_#000] tracking-wide">TEMA KLASIK</h3>
+            <h3 className="text-xl md:text-2xl font-bold text-[#33fb0a] drop-shadow-[2px_2px_0_#000] tracking-wide">{t("theme", ["features"])}</h3>
             <Zap className="text-[#33fb0a] w-6 h-6" />
           </div>
           
           <p className="text-[13px] md:text-sm text-[#b9cacb] leading-relaxed flex-grow">
-            Pilihan tema Cyberpunk atau Retro 8-bit yang out-of-the-box membuat impresi digital Anda tak tertandingi di showcase.
+            {t("theme_desc", ["features"])}
           </p>
           
           <div className="mt-8 bg-[#05050A] p-3 border-[2px] border-[#1b1b22]">
             <div className="flex justify-between text-[10px] uppercase font-bold text-[#33fb0a] mb-2 tracking-wider">
-              <span>Desain Unsur</span>
+              <span>{t("design", ["features"])}</span>
               <span>100%</span>
             </div>
             <div className="w-full h-3 border-[2px] border-black bg-[#1b1b22] flex">
@@ -429,10 +436,10 @@ export default function Page() {
             
             <div className="space-y-6">
               <h3 className="text-2xl md:text-3xl font-bold uppercase drop-shadow-[2px_2px_0_#000] tracking-tight text-[#e4e1ea]">
-                AUTOMASI PORTFOLIO NO-CODE
+                {t("head", ["about"])}
               </h3>
               <p className="text-sm md:text-base text-[#b9cacb] font-mono leading-[1.8] max-w-md">
-                Banyak mahasiswa dan profesional yang kesulitan membuat website portofolio sendiri karena keterbatasan kemampuan coding atau desain. BitFolio hadir sebagai solusi SaaS No-Code yang mengotomatiskan seluruh proses. Anda cukup fokus mengisi data diri dan proyek melalui form, dan sistem kami akan mengkompilasinya menjadi portofolio profesional bergaya retro yang siap dipublikasikan.
+                {t("desc", ["about"])}
               </p>
             </div>
 
@@ -458,13 +465,13 @@ export default function Page() {
         <div className="relative z-10 max-w-4xl text-center flex flex-col items-center border-[4px] border-[#3b494b] bg-[#10101A] p-10 md:p-14 shadow-[0_0_30px_rgba(0,219,233,0.1)] transition-all hover:shadow-[0_0_40px_rgba(0,219,233,0.2)]">
           <Cpu className="w-12 h-12 text-[#00dbe9] mb-6 drop-shadow-[0_0_10px_rgba(0,219,233,0.5)]" />
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold uppercase drop-shadow-[2px_2px_0_#000] tracking-tight text-[#e4e1ea] mb-6 leading-tight">
-            SISTEM <span className="text-[#00dbe9]">MENUNGGU</span> INPUT ANDA
+            {t("title1", ["cta"])} <span className="text-[#00dbe9]">{t("title2", ["cta"])}</span> {t("title3", ["cta"])}
           </h2>
           <p className="text-sm md:text-base text-[#b9cacb] font-mono mb-10 max-w-2xl leading-relaxed">
-            Jangan biarkan karya Anda tenggelam. Gunakan BitFolio untuk merakit identitas digital yang sulit dilupakan. Proses instan dengan performa teruji.
+            {t("desc", ["cta"])}
           </p>
           <Link href="/login?register=true" className="group relative inline-flex items-center justify-center px-12 py-4 font-bold text-[#002022] bg-[#00dbe9] border-[4px] border-black transition-all hover:bg-[#7df4ff] shadow-[0_6px_0_0_#000] hover:shadow-[0_0_0_0_#000] hover:translate-y-[6px] uppercase tracking-widest active:bg-white text-sm md:text-base focus:outline-none">
-            <span className="relative">INISIALISASI BUILD TERAKHIR</span>
+            <span className="relative">{t("btn", ["cta"])}</span>
           </Link>
         </div>
       </section>
@@ -477,56 +484,56 @@ export default function Page() {
               BITFOLIO
             </h4>
             <p className="text-xs text-[#849495] font-mono text-left leading-relaxed mb-6 max-w-sm">
-              Platform Pembuatan Portofolio No-Code dengan estetika retro dan cyberpunk. Tingkatkan profesionalitas Anda dengan gaya.
+              {t("desc", ["footer"])}
             </p>
             <div className="flex space-x-3">
-              <a href="https://github.com/nuby911" target="_blank" rel="noopener noreferrer" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title="GitHub Kami">
+              <a href="https://github.com/nuby911" target="_blank" rel="noopener noreferrer" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title={t("github", ["footer"])}>
                 <Terminal className="w-4 h-4" />
               </a>
-              <Link href="/changelog" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title="Versi Sistem (Changelog)">
+              <Link href="/changelog" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title={t("changelog", ["footer"])}>
                 <Network className="w-4 h-4" />
               </Link>
-              <a href="https://www.instagram.com/rbyiat_?igsh=MXJ1N3R4Zm55Y3Vtbg==" target="_blank" rel="noopener noreferrer" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title="Instagram">
+              <a href="https://www.instagram.com/rbyiat_?igsh=MXJ1N3R4Zm55Y3Vtbg==" target="_blank" rel="noopener noreferrer" className="p-2 border border-[#3b494b] hover:border-[#00dbe9] hover:text-[#00dbe9] text-[#849495] transition-all" title={t("instagram", ["footer"])}>
                 <Globe className="w-4 h-4" />
               </a>
             </div>
           </div>
           
           <div className="col-span-1 flex flex-col items-start lg:pl-8">
-             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">PRODUK</h5>
+             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">{t("product", ["footer"])}</h5>
              <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
-               <Link href="/features" className="hover:text-[#00dbe9] transition-colors">Fitur Utama</Link>
-               <Link href="/themes" className="hover:text-[#00dbe9] transition-colors">Tema Portofolio</Link>
-               <Link href="/changelog" className="hover:text-[#00dbe9] transition-colors">Pembaruan Versi</Link>
+               <Link href="/features" className="hover:text-[#00dbe9] transition-colors">{t("features", ["footer"])}</Link>
+               <Link href="/themes" className="hover:text-[#00dbe9] transition-colors">{t("themes", ["footer"])}</Link>
+               <Link href="/changelog" className="hover:text-[#00dbe9] transition-colors">{t("updates", ["footer"])}</Link>
              </div>
           </div>
 
           <div className="col-span-1 flex flex-col items-start lg:pl-4">
-             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">SUMBER DAYA</h5>
+             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">{t("resources", ["footer"])}</h5>
              <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
-               <Link href="/docs" className="hover:text-[#00dbe9] transition-colors">Dokumentasi</Link>
-               <Link href="/design-guide" className="hover:text-[#00dbe9] transition-colors">Panduan Desain</Link>
-               <Link href="/help" className="hover:text-[#00dbe9] transition-colors">Pusat Bantuan</Link>
+               <Link href="/docs" className="hover:text-[#00dbe9] transition-colors">{t("docs", ["footer"])}</Link>
+               <Link href="/design-guide" className="hover:text-[#00dbe9] transition-colors">{t("guide", ["footer"])}</Link>
+               <Link href="/help" className="hover:text-[#00dbe9] transition-colors">{t("help", ["footer"])}</Link>
              </div>
           </div>
 
           <div className="col-span-2 sm:col-span-1 flex flex-col items-start">
-             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">PERUSAHAAN</h5>
+             <h5 className="text-[10px] uppercase font-bold tracking-widest text-[#e4e1ea] mb-5">{t("company", ["footer"])}</h5>
              <div className="flex flex-col space-y-3 text-xs font-mono text-[#849495]">
-               <Link href="/contact" className="hover:text-[#00dbe9] transition-colors">Kontak Info</Link>
-               <Link href="/privacy" className="hover:text-[#00dbe9] transition-colors">Kebijakan Privasi</Link>
-               <Link href="/terms" className="hover:text-[#00dbe9] transition-colors">Syarat & Ketentuan</Link>
+               <Link href="/contact" className="hover:text-[#00dbe9] transition-colors">{t("contact", ["footer"])}</Link>
+               <Link href="/privacy" className="hover:text-[#00dbe9] transition-colors">{t("privacy", ["footer"])}</Link>
+               <Link href="/terms" className="hover:text-[#00dbe9] transition-colors">{t("terms", ["footer"])}</Link>
              </div>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto border-t border-[#3b494b] pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
            <p className="text-[10px] uppercase text-[#849495] font-bold tracking-widest">
-            © {new Date().getFullYear()} BITFOLIO. HAK CIPTA DILINDUNGI.
+            © {new Date().getFullYear()} BITFOLIO. {t("copyright", ["footer"])}.
           </p>
           <div className="flex items-center space-x-2 text-[10px] text-[#849495] font-mono">
              <span className="w-2 h-2 rounded-full bg-[#33fb0a] animate-pulse"></span>
-             <span>SISTEM OPERASIONAL NORMAL</span>
+             <span>{t("status", ["footer"])}</span>
           </div>
         </div>
       </footer>

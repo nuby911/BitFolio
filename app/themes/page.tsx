@@ -4,8 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Monitor, Palette } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useTranslation } from '@/context/LanguageContext';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function ThemesPage() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[#05050A] text-[#b9cacb] font-mono selection:bg-[#00dbe9] selection:text-[#002022] flex flex-col relative overflow-hidden">
       {/* Background Matrix/Grid Effect */}
@@ -25,9 +28,12 @@ export default function ThemesPage() {
           <ArrowLeft className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
           <span className="font-bold tracking-widest uppercase">KEMBALI KE SISTEM</span>
         </Link>
-        <div className="hidden md:flex items-center space-x-2 text-[10px] text-[#849495] uppercase font-bold tracking-widest">
-           <span className="w-2 h-2 rounded-full bg-[#fbb034] animate-pulse"></span>
-           <span>THEME ENGINE ONLINE</span>
+        <div className="flex items-center space-x-6">
+            <LanguageSwitcher />
+            <div className="hidden md:flex items-center space-x-2 text-[10px] text-[#849495] uppercase font-bold tracking-widest">
+                <span className="w-2 h-2 rounded-full bg-[#fbb034] animate-pulse"></span>
+                <span>THEME ENGINE ONLINE</span>
+            </div>
         </div>
       </header>
 
@@ -46,10 +52,10 @@ export default function ThemesPage() {
             </div>
             
             <h1 className="text-3xl md:text-5xl font-[family-name:var(--font-vt323)] text-white uppercase drop-shadow-[2px_2px_0_#fbb034] mb-4">
-              Tema Portofolio
+              {t("title", ["themes_page"])}
             </h1>
             <p className="text-sm md:text-base text-[#849495] font-bold uppercase tracking-widest max-w-2xl">
-              Kami membatasi pilihan untuk menjaga kualitas estertik. Pilih di antara dua dimensi tema untuk membatasi cognitive overload.
+              {t("desc", ["themes_page"])}
             </p>
           </div>
 
@@ -74,11 +80,11 @@ export default function ThemesPage() {
               </div>
               <div className="p-8 flex flex-col flex-1">
                 <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-2xl font-[family-name:var(--font-vt323)] text-white uppercase tracking-wider drop-shadow-[1px_1px_0_#00dbe9]">Cyberpunk City</h3>
+                    <h3 className="text-2xl font-[family-name:var(--font-vt323)] text-white uppercase tracking-wider drop-shadow-[1px_1px_0_#00dbe9]">{t("cyberpunk_title", ["themes_page"])}</h3>
                     <Palette className="w-5 h-5 text-[#00dbe9]" />
                 </div>
                 <p className="text-sm text-[#b9cacb] leading-relaxed mb-6 flex-1">
-                  Estetika neon futuristik dengan warna dasar <strong>Vanta Black</strong> dan aksen <strong>Cyan Glitch</strong>. Cocok untuk Software Engineer, Hacker, dan Digital Artist yang ingin tampil modern dan berteknologi tinggi.
+                  {t("cyberpunk_desc", ["themes_page"])}
                 </p>
                 <div className="flex space-x-2">
                     <div className="w-4 h-4 bg-[#0D0D0D] border border-gray-600"></div>
@@ -105,11 +111,11 @@ export default function ThemesPage() {
               </div>
               <div className="p-8 flex flex-col flex-1">
                 <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xl font-bold text-white uppercase tracking-wider drop-shadow-[1px_1px_0_#ff24e4]" style={{ fontFamily: 'var(--font-press-start-2p), monospace' }}>8-Bit Retro</h3>
+                    <h3 className="text-xl font-bold text-white uppercase tracking-wider drop-shadow-[1px_1px_0_#ff24e4]" style={{ fontFamily: 'var(--font-press-start-2p), monospace' }}>{t("retro_title", ["themes_page"])}</h3>
                     <Palette className="w-5 h-5 text-[#ff24e4]" />
                 </div>
                 <p className="text-sm text-[#b9cacb] leading-relaxed mb-6 flex-1 mt-4">
-                  Desain konsol game klasik dengan warna dasar <strong>Deep Purple</strong> dan aksen <strong>Crimson Red</strong>. Hadir dengan "hard edge shadow" boxy dan tipografi pixel yang khas. Cocok untuk Game Dev dan Ilustrator.
+                  {t("retro_desc", ["themes_page"])}
                 </p>
                 <div className="flex space-x-2">
                     <div className="w-4 h-4 bg-[#1A1A2E] border border-gray-600"></div>
@@ -123,7 +129,7 @@ export default function ThemesPage() {
 
           <div className="mt-16 text-center">
             <Link href="/login?register=true" className="inline-block px-10 py-4 bg-[#fbb034] text-black border-[4px] border-black shadow-[4px_4px_0_0_#000] hover:shadow-[0_0_0_0_#000] hover:translate-x-1 hover:translate-y-1 hover:bg-white font-bold uppercase tracking-widest transition-all">
-              Terapkan Pada Portofolio
+              {t("cta", ["themes_page"])}
             </Link>
           </div>
 
